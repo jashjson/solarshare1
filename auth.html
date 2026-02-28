@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Solar Share — Login / Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <span class="logo">⚡ Solar Share</span>
+    <div>
+        <a href="index.html">Marketplace</a>
+        <a href="post.html">List Surplus</a>
+        <a href="stats.html">My Stats</a>
+    </div>
+</nav>
+
+<div class="page auth-container">
+    <div class="auth-box">
+        <h2 id="authTitle" style="text-align:center;margin-bottom:24px">Welcome Back!</h2>
+        <div class="form-box">
+            <div id="signupOnly" class="hidden">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Gamaliel Das">
+            </div>
+
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="das@codehuntersacademy.com">
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••">
+
+            <button class="btn btn-yellow" id="authBtn" onclick="handleAuth()">
+                Log In
+            </button>
+
+            <div class="auth-toggle">
+                <span id="toggleText">New to Solar Share?</span>
+                <span id="toggleLink" onclick="toggleAuth()">Create an account</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let isSignup = false;
+
+    // redirect if already logged in
+    if (localStorage.getItem("user")) {
+        window.location.href = "index.html";
+    }
+
+    function toggleAuth() {
+        isSignup = !isSignup;
+        const title      = document.getElementById("authTitle");
+        const signupOnly = document.getElementById("signupOnly");
+        const btn        = document.getElementById("authBtn");
+        const toggleText = document.getElementById("toggleText");
+        const toggleLink = document.getElementById("toggleLink");
+
+        if (isSignup) {
+            title.textContent      = "Join Solar Share";
+            signupOnly.classList.remove("hidden");
+            btn.textContent        = "Sign Up";
+            toggleText.textContent = "Already have an account?";
+            toggleLink.textContent = "Log In instead";
+        } else {
+            title.textContent      = "Welcome Back!";
+            signupOnly.classList.add("hidden");
+            btn.textContent        = "Log In";
+            toggleText.textContent = "New to Solar Share?";
+            toggleLink.textContent = "Create an account";
+        }
+    }
+
+    function handleAuth() {
+        const name     = document.getElementById("name").value.trim();
+        const email    = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (!email || !password || (isSignup && !name)) {
+            return alert("Please fill in all required fields.");
+        }
+
+        // Simulating auth with localStorage
+        const user = {
+            name : isSignup ? name : email.split('@')[0],
+            email: email
+        };
+
+        localStorage.setItem("user", JSON.stringify(user));
+        alert(isSignup ? "Account created successfully!" : "Logged in successfully!");
+        window.location.href = "index.html";
+    }
+</script>
+</body>
+</html>

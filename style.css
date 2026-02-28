@@ -258,3 +258,47 @@ td {
     font-style: italic;
     font-size: 0.9rem;
 }
+
+/* Auth Page Styles */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px);
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-toggle {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.auth-toggle span {
+    color: #f59e0b;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-toggle span:hover {
+    text-decoration: underline;
+}
+
+nav .user-info {
+    color: #fff;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav .user-info .logout {
+    color: #f59e0b;
+    cursor: pointer;
+    font-weight: bold;
+}
